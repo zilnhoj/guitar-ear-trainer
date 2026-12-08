@@ -1,4 +1,6 @@
-const CACHE = 'ear-trainer-v2';
+// Both apps share zilnhoj.github.io, so each one only clears its OWN old caches (by prefix)
+const PREFIX = 'ear-trainer-';
+const CACHE = PREFIX + 'v4';
 const FILES = ['./', './index.html', './style.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', e => {
@@ -7,7 +9,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+    Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 self.addEventListener('fetch', e => {

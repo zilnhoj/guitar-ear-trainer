@@ -1,4 +1,4 @@
-// ================= Music data =================
+// ================= Ear Trainer: intervals, chords, melody and riffs =================
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const OPEN_STRINGS = [64, 59, 55, 50, 45, 40]; // string 1 (high E) ... string 6 (low E), as MIDI numbers
 const STRING_LABELS = ['e', 'B', 'G', 'D', 'A', 'E'];
