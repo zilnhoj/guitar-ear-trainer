@@ -1,0 +1,50 @@
+:root { --bg:#1f2a1f; --panel:#2e3b2b; --accent:#6b7a3a; --wood:#3a2f22; --text:#f2f2e9; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system, system-ui, sans-serif;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+main { max-width:480px; margin:0 auto; padding-top:16px; text-align:center; }
+button {
+  font:inherit; color:var(--text); background:var(--panel);
+  border:0; border-radius:12px; padding:14px;
+  -webkit-tap-highlight-color:transparent;
+}
+.tabs, .controls { display:flex; gap:6px; margin-bottom:16px; }
+.tabs button, .controls button { flex:1; }
+.tabs button { padding:12px 4px; font-size:0.95rem; }
+.tab.active, .primary { background:var(--accent); }
+.big { font-size:1.2rem; padding:18px; background:var(--accent); }
+.settings { margin-bottom:12px; }
+select {
+  font:inherit; color:var(--text); background:var(--panel);
+  border:0; border-radius:8px; padding:8px; margin-left:8px;
+}
+input[type=checkbox] { width:20px; height:20px; vertical-align:middle; margin-right:6px; }
+.answers { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.answer.correct { background:#2f7d32; }
+.answer.wrong { background:#a33333; }
+#feedback { min-height:1.5em; font-size:1.1rem; }
+.row { display:flex; gap:8px; margin-top:12px; }
+.row button { flex:1; }
+.entry { font-size:1.1rem; min-height:1.5em; }
+
+/* Fretboard: scrolls sideways on narrow screens */
+.fretboard-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; }
+.fretboard {
+  display:grid; grid-template-columns:22px repeat(13, minmax(34px, 1fr));
+  gap:3px; min-width:500px;
+}
+.fb-label { font-size:0.8rem; opacity:0.6; display:flex; align-items:center; justify-content:center; }
+.fb-label.marker { opacity:1; font-weight:bold; }
+.fret { padding:0; height:34px; border-radius:6px; background:var(--wood); }
+.fret.open { background:var(--panel); }
+.fret.hit { background:var(--accent); }
+
+/* Riff tab */
+.tab-view {
+  text-align:left; background:var(--panel); padding:12px; border-radius:12px;
+  overflow-x:auto; font-size:0.95rem; line-height:1.3;
+}

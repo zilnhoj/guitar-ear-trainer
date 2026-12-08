@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1f2a1f">
+  <title>Ear Trainer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>🎸 Ear Trainer</h1>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-mode="intervals">Intervals</button>
+      <button type="button" class="tab" data-mode="chords">Chords</button>
+      <button type="button" class="tab" data-mode="melody">Melody</button>
+      <button type="button" class="tab" data-mode="riffs">Riffs</button>
+    </nav>
+
+    <!-- Settings: each block only shows in the mode named in data-for -->
+    <div class="settings" data-for="intervals">
+      <label>Direction
+        <select id="direction">
+          <option value="up">Ascending</option>
+          <option value="down">Descending</option>
+          <option value="harmonic">Harmonic (together)</option>
+          <option value="mixed">Mixed</option>
+        </select>
+      </label>
+    </div>
+    <div class="settings" data-for="melody">
+      <label>Notes
+        <select id="melody-length">
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </label>
+    </div>
+    <div class="settings" data-for="riffs">
+      <label><input type="checkbox" id="slow"> Half speed</label>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="play" class="big">▶ Play</button>
+      <button type="button" id="next" class="big">Next ➜</button>
+    </div>
+    <p id="feedback" aria-live="polite">Tap Play to hear a question</p>
+
+    <!-- Intervals and chords: multiple-choice buttons -->
+    <div data-for="intervals chords">
+      <div id="answers" class="answers"></div>
+    </div>
+
+    <!-- Melody: tap notes on the fretboard -->
+    <div data-for="melody">
+      <p id="melody-answer" class="entry">Your notes: –</p>
+      <div class="fretboard-wrap"><div id="fretboard" class="fretboard"></div></div>
+      <div class="row">
+        <button type="button" id="undo">⌫ Undo</button>
+        <button type="button" id="check" class="primary">Check</button>
+      </div>
+    </div>
+
+    <!-- Riffs: listen, play along, reveal the tab -->
+    <div data-for="riffs">
+      <p id="riff-name" class="entry"></p>
+      <pre id="riff-tab" class="tab-view" hidden></pre>
+      <div class="row"><button type="button" id="reveal">Show tab</button></div>
+      <div class="row">
+        <button type="button" id="got-it">✅ Got it</button>
+        <button type="button" id="not-yet">❌ Not yet</button>
+      </div>
+    </div>
+
+    <p id="score"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
